@@ -32,4 +32,3 @@ Add an issue here only after the user has seen it in a report. Source: **browser
 ## Session and analytics
 - HIH storage keys survive logout: sessionStorage `personalized_qna_completed`, `animated_chat_bot_icon`; localStorage `hih_1voice_hint_seen`. Code, Dec 2026.
 - Many events send `patient_name` (homepage, share). Code, Dec 2026.
-- `RUDDER_KEY` is empty in the staging config; if it isn't injected at deploy, no events send on stag or earth. Code, Dec 2026.

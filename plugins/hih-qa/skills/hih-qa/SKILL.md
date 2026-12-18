@@ -45,7 +45,7 @@ To sign out quickly, delete the `loggedIn` and `authToken` cookies (`page.contex
 ## Safety
 
 - Anything that creates or changes data (uploads, adding a member or vaccine dose, deleting a dose, editing vitals, saving feedback) only on non-prod with the test account. On prod, ask first.
-- Checks that need a second account (cross-account access, account switch): ask the user for one; skip and list them under **Not covered** if there isn't one.
+- Checks that need a second account (cross-account access, account switch) are low priority. Don't ask for one; run them only if the user gives a second account, otherwise list them under **Not covered**.
 
 ## General checks (every page)
 
@@ -58,7 +58,7 @@ Run these on every page in scope, whether or not it has a map. The page map (see
    - **Signed out:** open the page's URL in a fresh signed-out context. Expect the login sheet in place, or a redirect to `/auth/login?followup=<this page>`. After sign-in you should land back on the same page. A crash, blank page or wrong followup is Medium.
    - **Loading:** watch the skeleton → content swap. Flag a noticeable layout shift and suggest a better-matched skeleton.
 4. **API failure:** find the page's main API (in the map, or from the network log). Using **Failure injection**, make it return a 500, abort it (network error), and return `200` with `{}`. Expect an error state with a way to retry, and retry recovering once the route is removed. A 401 should lead to login; a 410 to `/410`. Then fail each action the page has (share, bookmark, save, upload, feedback): expect an error, and no change on screen as if it had worked. An endless loader, a blank page or a false success is Medium; losing the user's data is High.
-5. **Bad IDs:** open the page with an unknown `patientId` (or report/rx/share ID) and with `None`. With a second account, open a patient URL that belongs to the other account. Never another patient's data (High). A crash, `/500` or endless loader is Medium.
+5. **Bad IDs:** open the page with an unknown `patientId` (or report/rx/share ID) and with `None`. Only if the user gave a second account, also open a patient URL that belongs to the other account. Never another patient's data (High). A crash, `/500` or endless loader is Medium.
 6. **Repeat and navigation:** double tap CTAs, toggles and submits: one request, one record, one page. Reload: same page and data, no flash of another patient. Back through the flow: previous page with its tab and toggle state kept.
 7. **Keyboard:** focus every input (searches, Ask anything, forms). The keyboard must not hide the input or the sticky CTA.
 8. **Slow network and offline:** cold load on slow 3G: skeleton, then content, no double submits. Go offline, tap something, go back online: an error or offline state, then recovery without a full reload.
