@@ -1,0 +1,59 @@
+plugins/hih-qa/skills/hih-qa/pages/parameter-trends.md
+  s_72e08df60b9bc4::t_378916ee9bf9f9 3,5-10,12-17
+plugins/hih-qa/skills/hih-qa/SKILL.md
+  s_72e08df60b9bc4::t_9bbb5ae4823744 129
+  s_72e08df60b9bc4::t_6a950d1baeef0f 3,13,16-17,44-78,80-81,84,86,97-100,102-104,114-115,136-137,147,149-154,167,175
+  s_72e08df60b9bc4::t_1fc9e699f0b4ba 12
+  s_72e08df60b9bc4::t_dfc2660adff639 93
+  s_72e08df60b9bc4::t_dbdecdf80a13eb 79
+  s_72e08df60b9bc4::t_d6f10dea77baf0 43
+  s_72e08df60b9bc4::t_fd9f19a5d63e85 87-89
+  s_72e08df60b9bc4::t_5d321303099629 94-96
+  s_72e08df60b9bc4::t_2b4d9225d11779 126-128
+  s_72e08df60b9bc4::t_14b7b6aa3ddc22 130-131
+  s_72e08df60b9bc4::t_406310a447a351 135
+plugins/hih-qa/.claude-plugin/plugin.json
+  s_72e08df60b9bc4::t_de2dc08b2d4432 3-4
+plugins/hih-qa/skills/hih-qa/pages/health-score.md
+  s_72e08df60b9bc4::t_81d47f91ba2744 3,5-13,15-18,20-22,24-28
+plugins/hih-qa/skills/hih-qa/pages/family-view.md
+  s_72e08df60b9bc4::t_e1085a9665c1d5 9
+  s_72e08df60b9bc4::t_9d75cc4c181732 3-8,10-20
+plugins/hih-qa/skills/hih-qa/pages/uploads.md
+  s_72e08df60b9bc4::t_eb70cecda9d38b 1-2,4,9-10,12-14,16-18
+  s_72e08df60b9bc4::t_9b5d4fb8edd85b 3,5-8,11
+  s_72e08df60b9bc4::t_c14ffe05ce256d 15
+plugins/hih-qa/skills/hih-qa/pages/homepage.md
+  s_72e08df60b9bc4::t_5e05803a45e175 3-35
+plugins/hih-qa/skills/hih-qa/pages/health-documents.md
+  s_72e08df60b9bc4::t_ac9bd7a6033867 3,6-10,13-17,19-20,23-24,27-30,32-33
+plugins/hih-qa/skills/hih-qa/pages/profile.md
+  s_72e08df60b9bc4::t_6a746068fc4fdd 3-25
+plugins/hih-qa/skills/hih-qa/pages/consult-a-doctor.md
+  s_72e08df60b9bc4::t_cf54e143ed66c3 3,5-10,12-16
+plugins/hih-qa/skills/hih-qa/known-issues.md
+  s_72e08df60b9bc4::t_fd9400bc96f02c 1-28,30-35
+  s_72e08df60b9bc4::t_7e612f04348f48 29
+plugins/hih-qa/skills/hih-qa/pages/body-system.md
+  s_72e08df60b9bc4::t_548749340283f5 3-19
+.claude-plugin/marketplace.json
+  s_72e08df60b9bc4::t_0e00c376e86ef6 13
+README.md
+  s_72e08df60b9bc4::t_2681ca95577993 7,28-29,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8fafa4151aa5ce931afeaf87c6070bdcf3b071fd",
+  "prompts": {},
+  "sessions": {
+    "s_72e08df60b9bc4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ca7d896-1572-4985-a473-f2454be18a46",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Gurditt Singh Khurana <gurditt.khurana@1mg.com>"
+    }
+  }
+}
