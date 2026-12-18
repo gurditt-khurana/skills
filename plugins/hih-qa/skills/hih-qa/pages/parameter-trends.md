@@ -1,19 +1,17 @@
 # Parameter trends
 
-Reached from Profile → **More to explore** → **Parameter trends**. Route: `/health-record/<patientId>/parameter-view`. Header: back arrow, upload and share icons, title **Parameter data for <name>** (truncates with …).
+Route: `/health-record/<patientId>/parameter-view`. Reached from Profile → More to explore. Main API: `/api/v1/health-insights/<id>/parameter_page`. Header: back, search, upload, share, title **Parameter data for <name>**.
 
-Top → bottom:
-1. **Search your tested parameters** input.
-2. Chip row that scrolls sideways:
-   - **Filter icon:** opens the **All filters** sheet. **Body system** tab (one option per system the patient has); **Status** tab (Within range / Out of range); **Clear all** / **Apply**.
-   - **Sort by:** opens a sheet with Alphabetically - Body systems / Alphabetically - Parameter name / Recently tested.
-   - **Bookmarked**, **Key parameters**, any custom lists the user made (by name), **Create custom list**.
-   - The active chip is dark-filled and names the section below.
-3. Section title (e.g. **Key parameters**) with a **Table | Graph** toggle. Switch both ways; the list must re-render without breaking.
-4. One card per parameter. Card header: name with › (→ `/parameter-details?body_system=…&parameter_id=…`), bookmark icon, body-system chip, and "Range: …" on the right.
-   - **Graph:** y-axis with colour-banded range bands (green in range, amber/red outside), one point per test date on the x-axis, latest value in a black pill tagged **LATEST**.
-   - **Table:** one row per test, with value and date, newest first.
-   - **Differing ranges:** if the range changed between reports, the header range is dropped. The card then shows the range next to each value instead, even in Graph view. That's expected, not a bug.
-5. Floating **Ask me about …** pill at the bottom, with rotating topics.
+## Top → bottom
+1. **Search your tested parameters**.
+2. Chip row: filter icon (**All filters** sheet: Body system, Status, **Clear all**, **Apply**), **Sort by** (Body systems A–Z, Parameter name A–Z, Recently tested), **Bookmarked**, **Key parameters**, custom lists, **Create custom list**. The active chip names the section.
+3. Section title with **Table | Graph**.
+4. Parameter cards: name › → `/parameter-details`, bookmark, body-system chip, range. Graph: range bands, one point per date, **LATEST** pill. Table: newest first. If the range changed between reports, the range shows per value instead (expected).
+5. Floating **Ask me about …** pill.
 
-Check that graph labels (axis values, dates) don't overlap or clip at narrow widths. Check that units render properly (flag `Âµ` mojibake).
+## States from code
+- 401/403 → login (followup `/health-record`). 410 → `/410`. Other errors → error screen.
+- Shared view `/share/parameter-view` opens signed out.
+
+## Watch
+- Graph labels don't overlap at 320px. Header title should truncate (see `known-issues.md`).

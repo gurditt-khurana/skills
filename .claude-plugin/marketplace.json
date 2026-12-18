@@ -10,7 +10,7 @@
     {
       "name": "hih-qa",
       "source": "./plugins/hih-qa",
-      "description": "QA and UX audits for HIH (Health Records) mweb pages, with short screen recordings and Confluence publishing."
+      "description": "QA and UX audits for HIH (Health Records) mweb pages: general checks on every page (API failures, auth, bad IDs, validation, analytics, viewports), short screen recordings, and Confluence publishing."
     }
   ]
 }

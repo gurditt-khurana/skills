@@ -1,7 +1,7 @@
 {
   "name": "hih-qa",
-  "version": "0.2.0",
-  "description": "QA and UX audits for HIH (Health Records) mweb pages, with short screen recordings and Confluence publishing.",
+  "version": "0.3.0",
+  "description": "QA and UX audits for HIH (Health Records) mweb pages: general checks on every page (API failures, auth, bad IDs, validation, analytics, viewports), short screen recordings, and Confluence publishing.",
   "author": { "name": "Gurditt Singh Khurana" },
   "repository": "https://github.com/gurditt-khurana/skills"
 }

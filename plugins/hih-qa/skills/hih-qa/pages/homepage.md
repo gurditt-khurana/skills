@@ -1,33 +1,35 @@
 # Homepage
 
-Header: back (or home) button, default patient's name with **Switch Profile** ▾, upload icon, **You | Family** toggle. Then tab selector: **Latest Report Overview** | **Clinician Insights (Powered by AI)**. Floating: bottom nav (**Insights | Improve | Ask me | Trends | Profile**) and a **1voice by 1mg** pill.
+Route: `/health-record`, `/health-record/<patientId>`. Main API: `/api/v6/health-record/patient?patient_id=…` (206 = member with no data).
 
-Check that the patient name stays on one line with ellipsis and doesn't spill out of the header at 320–390px.
+Header: back, patient name with **Switch Profile**, upload icon (→ Upload More), **You | Family** (→ Family view). Tabs: **Latest Report Overview** | **Clinician Insights**. Floating: bottom nav (Insights | Improve | Ask me | Trends | Profile) and the **1voice** pill.
 
-## Latest report overview (top → bottom)
-1. Name of the most recent report, "N parameters tested • Booked on <date>".
-2. **Download report** CTA, with **Report highlights** (→ `/report-highlights`) beside it if eligible.
-3. **All Parameters** label with a **Key parameters only** toggle. Toggle it both ways; it must switch (e.g. 5/100 ↔ 2/28) and nothing should break.
-4. **OUT OF RANGE** / **WITHIN RANGE** count cards.
-5. Out-of-range parameter list ("Summarise my out of range parameters" → chatbot). Each row: name, range, body system, previous → latest value, › to `/parameter-details`. **Show N more parameters**, then "Improve your out of range parameters with improvement plan" → `/recommendations`.
-6. Within-range parameter list, built the same way.
-7. **Merge duplicate profiles** nudge (dismissible; shown only if eligible).
-8. **Did a family member book a lab test for you?** card → `/records-import/request`.
-9. **Improvement Plan** card: key parameters that need improvement, then Consultation / Diet / Supplements / Lifestyle, then **View my improvement plan**.
-10. **Talk to your latest report:** chatbot question rows plus **Ask a different question** → chatbot page.
+## Latest Report Overview (top → bottom)
+1. Latest report name and booked date. **Download report** (opens the PDF); **Report highlights** → `/report-highlights` when eligible.
+2. **Key parameters only** toggle: switches the counts and lists.
+3. Out-of-range and within-range counts, then a list for each. Row → `/parameter-details`. **Show N more**. "Summarise…" → chatbot. Improvement plan link → `/recommendations`.
+4. **Merge duplicate profiles** nudge (if eligible), **Did a family member book a lab test for you?** → `/records-import/request`.
+5. **Improvement Plan** card → `/recommendations`. **Talk to your latest report** questions → chatbot.
 
-## Clinician insights (top → bottom)
-1. "Your activity data is now linked" strip with **View** (only if wearable data is linked).
-2. **HEALTH OVERVIEW:** "Your overall health" with a rotating status, then **Your health score**. Only two variants:
-   - Lock icon, no number (no valid score).
-   - Number + trend: stable, or ↑ green + delta (increased vs last report), or ↓ red + delta (decreased). Flag any other combo.
-   Then the "Your score is in top N% …" pill. All three → `/health-score`.
-3. **AI REPORT SUMMARY:** "<name>'s personalised report" with **Read More** → bottom sheet (PERSONALISED REPORT text) with **Consult a doctor** and **Listen** CTAs.
-4. **Body System Overview:** groups for **OUT OF RANGE**, **NORMAL** and **UNTESTED**, each with a count and **Show More**. Untested tiles → `/labs/search/all?q=…`.
-   - Tile → bottom sheet: system name, "x/y Parameters are out of range", and → (→ `/insights-summary?body_system=…`). Then the **AI Clinician Summary** (Read more), out-of-range parameter cards (ideal range, value, date, range bar, **What does it mean?** / **How to improve?**, › → parameter page), and an **Ask your AI Clinician** prompt.
-   - Counts must match the Health score page chips and the score-accuracy sheet.
-5. **Improvement Plan** widget (systems that need improvement) → recommendations page.
-6. **Next steps:** Consult a doctor, Check health recommendations.
-7. "Your activity data for Today" (Steps / Calories / HRV / Resting HR), only if linked.
-8. **Get AI insights on your health reports** → Upload More page.
-9. Footer illustration "Smart care for the ones you love".
+## Clinician Insights (top → bottom)
+1. Activity-data strip (only if a wearable is linked).
+2. Health score: lock with no number, or number with a stable / ↑ green / ↓ red trend. Nothing else is valid. Score, delta and percentile pill → `/health-score`.
+3. AI report summary: **Read More** → sheet with **Listen** and **Consult a doctor**.
+4. Body System Overview: Out of range / Normal / Untested groups with counts. Tested tile → sheet → `/insights-summary?body_system=…`. Untested tile → `/labs/search/all?q=…`.
+5. Improvement Plan → recommendations. Next steps. Activity data (if linked). **Get AI insights…** → Upload More.
+
+## Must agree
+- Report name and date match the Lab Reports listing.
+- Score and delta match the health score page.
+- Body-system counts match the health score page chips and score-accuracy sheet.
+
+## States from code
+- 5xx: "Something went wrong / Please try again in sometime / Try again".
+- 410 → `/410`, 423 → `/423`. Any other 4xx → `/500` (see `known-issues.md`).
+- Signed out: intro screen with **Continue to sign in** (opens the login sheet).
+
+## Watch
+- Patient name stays on one line with ellipsis at 320–390px.
+
+## Analytics
+`health_record_page_viewed` on load and on each tab or You | Family switch, plus each tab's page event (name from `ga_data`). `toggle_clicked`, `bottom_navigation_clicked`.
